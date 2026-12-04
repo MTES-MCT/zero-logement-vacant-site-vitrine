@@ -196,8 +196,8 @@ exclude-newer = "7 days"
 # exclude-newer-package = { wagtail = false }
 # Bypass cooldown for security fixes (pillow 13.0.0: GHSA-8g5g-8vmr-9782 et al.;
 # certifi 2026.10.19: PYSEC-2026-4320; Django 6.0.11: December 2, 2026
-# Django security release). Remove each exception after its 7-day cooldown.
-exclude-newer-package = { pillow = false, certifi = false, django = false }
+# Django security release). Remove the Django cutoff after its cooldown on December 9.
+exclude-newer-package = { pillow = false, certifi = false, django = "2026-12-03T00:00:00Z" }
 
 [tool.deptry]
 # demo/ is a separate project with its own pyproject.toml/dependencies.
