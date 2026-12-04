@@ -21,7 +21,8 @@ required-version = ">=0.9.17"
 exclude-newer = "7 days"
 # Bypass cooldown for security fixes (pillow 13.0.0: GHSA-8g5g-8vmr-9782 et al.;
 # certifi 2026.10.19: PYSEC-2026-4320). Remove once both are older than 7 days.
-exclude-newer-package = { pillow = false, certifi = false }
+# Keep the Django security exception aligned with the root project.
+exclude-newer-package = { pillow = false, certifi = false, django = false }
 
 # Keep in sync with [tool.djlint] in ../pyproject.toml: djlint reads its config
 # from the first file of each batch, so this one applies to whole batches.

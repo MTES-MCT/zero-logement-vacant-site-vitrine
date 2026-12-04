@@ -17,7 +17,7 @@ readme = "README.md"
 requires-python = "<4.0,>=3.12"
 dependencies = [
     "django-dsfr>=2.4.0",
-    "django<6.1,>=6.0",
+    "django<6.1,>=6.0.11",
     # Upper bound: wagtail-2fa 1.8.0 still imports the deprecated
     # wagtail.users.widgets.UserListingButton, which Wagtail 8 removed.
     # Lift once wagtail-2fa adds Wagtail 8 support (see labd/wagtail-2fa#280).
@@ -195,8 +195,9 @@ exclude-newer = "7 days"
 # urgent security fix published inside the window. Example:
 # exclude-newer-package = { wagtail = false }
 # Bypass cooldown for security fixes (pillow 13.0.0: GHSA-8g5g-8vmr-9782 et al.;
-# certifi 2026.10.19: PYSEC-2026-4320). Remove once both are older than 7 days.
-exclude-newer-package = { pillow = false, certifi = false }
+# certifi 2026.10.19: PYSEC-2026-4320; Django 6.0.11: December 2, 2026
+# Django security release). Remove each exception after its 7-day cooldown.
+exclude-newer-package = { pillow = false, certifi = false, django = false }
 
 [tool.deptry]
 # demo/ is a separate project with its own pyproject.toml/dependencies.
